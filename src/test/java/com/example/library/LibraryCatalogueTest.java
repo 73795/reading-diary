@@ -1,4 +1,3 @@
-
 package com.example.library;
 
 import io.micronaut.runtime.EmbeddedApplication;
@@ -51,5 +50,22 @@ class LibraryCatalogueTest {
         );
 
         Assertions.assertEquals(HttpStatus.BAD_REQUEST, exception.getStatus());
+    }
+
+    @Test
+    void testUpdateSavesStatusAndRating() {
+        Book book = new Book("Dune", "111222333", 1965, 1L, 1L);
+        Book saved = client.toBlocking()
+                .retrieve(HttpRequest.POST("/books", book), Book.class);
+
+        saved.setStatus(BookStatus.COMPLETED);
+        saved.setRating(9);
+        client.toBlocking().exchange(HttpRequest.PUT("/books/" + saved.getId(), saved));
+
+        Book updated = client.toBlocking()
+                .retrieve(HttpRequest.GET("/books/" + saved.getId()), Book.class);
+
+        Assertions.assertEquals(BookStatus.COMPLETED, updated.getStatus());
+        Assertions.assertEquals(9, updated.getRating());
     }
 }
