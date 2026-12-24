@@ -1,145 +1,27 @@
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f6fb;
-    color: #2b2116;
-}
-
-header {
-    background-color: #52432f;
-    color: white;
-    text-align: center;
-    padding: 35px 20px;
-}
-header h1 {
-    font-size: 32px;
-    margin-bottom: 10px;
-}
-
-header p {
-    color: #f1e8da;
-}
-
-main {
-    max-width: 1000px;
-    margin: 35px auto;
-    padding: 0 20px;
-}
-
-section {
-    background-color: white;
-    padding: 25px;
-    margin-bottom: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-}
-
-h2 {
-    margin-bottom: 20px;
-    color: #2b2116;
-}
-
-input {
-    padding: 12px;
-    margin: 5px;
-    border: 1px solid #d5dbe5;
-    border-radius: 7px;
-    font-size: 14px;
-}
-
-input:focus {
-    outline: none;
-    border-color: #4269a5;
-}
-
-button {
-    background-color: #695942;
-    color: white;
-    border: none;
-    padding: 12px 18px;
-    margin: 5px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-button:hover {
-    background-color: #53462f;
-}
-
-.book-card {
-    border: 1px solid #e1e6ef;
-    padding: 18px;
-    margin-bottom: 12px;
-    border-radius: 9px;
-}
-
-.book-card h3 {
-    color: #2b2116;
-    margin-bottom: 10px;
-}
-
-.book-card p {
-    margin: 5px 0;
-    color: #3d3226;
-}
-
-.delete-button {
-    background-color: #c94b55;
-}
-
-.delete-button:hover {
-    background-color: #a9343e;
-}
-
-.edit-button {
-    background-color: #d49336;
-}
-
-.edit-button:hover {
-    background-color: #b77924;
-}
-
-#message {
-    margin: 15px 5px;
-    font-weight: bold;
-}
-
-#cancelButton {
-    background-color: #777;
-}
-
-#cancelButton[hidden] {
-    display: none;
-}
-
-@media (max-width: 600px) {
-    input {
-        width: 100%;
-        margin: 5px 0;
-    }
-
-    button {
-        margin: 5px 2px;
-    }
-}
-
-/* refreshed design */
-body { background: #f7f3ee; }
-header { background: linear-gradient(135deg, #3b2f5c, #8a4f7d); }
-header p, header a { color: #fff; }
-input, select { padding: 12px; margin: 5px; border: 1px solid #d8d0e0; border-radius: 10px; }
-input:focus, select:focus { outline: 2px solid #8a4f7d; }
-section { border-radius: 18px; }
-button { background: #5b4386; border-radius: 20px; }
-button:hover { background: #46326b; }
-.edit-button { background: #d98a3d; }
-.delete-button { background: #c94b55; }
-.book-card { border-left: 5px solid #8a4f7d; transition: transform .15s; }
-.book-card:hover { transform: translateY(-2px); }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI',system-ui,sans-serif; background:#f3f1ec; color:#1d1b19; }
+header { position:fixed; top:0; bottom:0; left:0; width:230px; background:#14281d; color:#fff; padding:36px 24px; }
+header h1 { font-family:Georgia,serif; font-size:30px; line-height:1.2; margin-bottom:24px; }
+header p { color:#b7c9bd; margin-bottom:12px; font-size:14px; }
+header a { display:block; color:#14281d; background:#f2c14e; padding:11px 14px; border-radius:8px; text-decoration:none; font-weight:700; }
+main { margin-left:230px; padding:32px; }
+section { margin-bottom:34px; }
+h2 { font-family:Georgia,serif; font-size:24px; margin-bottom:14px; }
+.form-section { background:#fff; padding:20px; border-radius:6px; }
+input, select { font:inherit; font-size:14px; background:#f3f1ec; border:1px solid transparent; border-radius:6px; padding:10px 12px; margin:4px 6px 4px 0; }
+input:focus, select:focus { outline:2px solid #14281d; }
+button { font:inherit; font-size:14px; font-weight:600; background:#14281d; color:#fff; border:0; border-radius:6px; padding:10px 16px; margin:4px 6px 0 0; cursor:pointer; }
+button:hover { filter:brightness(1.25); }
+button[hidden] { display:none; }
+#booksList, #moviesList { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:22px; margin-top:14px; }
+.book-card { background:#fff; border-radius:12px; overflow:hidden; padding:0 14px 16px; box-shadow:0 8px 22px rgba(0,0,0,.1); }
+.book-card h3 { display:flex; align-items:flex-end; height:210px; margin:0 -14px 12px; padding:16px; color:#fff; font-family:Georgia,serif; font-size:22px; line-height:1.2; background:linear-gradient(160deg,#2f6f5e,#14281d); }
+.book-card:nth-child(4n+2) h3 { background:linear-gradient(160deg,#d9734e,#7a2e1d); }
+.book-card:nth-child(4n+3) h3 { background:linear-gradient(160deg,#5b6fb5,#1f2a55); }
+.book-card:nth-child(4n) h3 { background:linear-gradient(160deg,#c99a2e,#6b4a0f); }
+.book-card p { font-size:13px; color:#6b655e; margin-bottom:8px; }
+.edit-button { background:#e8e4da; color:#14281d; }
+.delete-button { background:transparent; color:#b3261e; }
+#message { margin:12px 0; font-weight:600; }
+@media (max-width:700px) { header { position:static; width:auto; } main { margin-left:0; padding:18px; } input, select { width:100%; } }
+#rating { width:130px; }
