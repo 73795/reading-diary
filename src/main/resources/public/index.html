@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book Tracker</title>
+    <title>Reading Diary</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-    <h1>Book Tracker</h1>
-    <p>Track your books and discover movies</p>
+    <h1>Reading Diary</h1>
+    <p>Track your books and movies</p>
     <p><a href="movies.html">My movies</a></p>
 </header>
 
@@ -60,29 +60,8 @@
         <h2>All Books</h2>
         <div id="booksList"></div>
     </section>
-
-    <section class="books-section">
-        <h2>Partner's Movies</h2>
-        <ul id="partner-movies"><li>Loading...</li></ul>
-    </section>
 </main>
 
 <script src="script.js"></script>
-<script>
-    fetch('/partner/movies')
-        .then(r => { if (!r.ok) throw new Error(); return r.json(); })
-        .then(movies => {
-            const list = document.getElementById('partner-movies');
-            list.textContent = movies.length ? '' : 'No movies yet';
-            movies.forEach(m => {
-                const li = document.createElement('li');
-                li.textContent = [m.title, m.director, m.year, m.genre].filter(Boolean).join(', ');
-                list.appendChild(li);
-            });
-        })
-        .catch(() => {
-            document.getElementById('partner-movies').textContent = 'Partner service is unavailable';
-        });
-</script>
 </body>
 </html>
