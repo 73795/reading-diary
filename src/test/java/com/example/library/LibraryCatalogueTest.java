@@ -105,4 +105,15 @@ class LibraryCatalogueTest {
                         HttpRequest.PUT("/books/" + book.getId(), book)));
         Assertions.assertEquals(HttpStatus.BAD_REQUEST, error.getStatus());
     }
+
+    @Test
+    void testFilterIgnoresCase() {
+        client.toBlocking().exchange(HttpRequest.POST("/books",
+                new Book("Hamlet", "121212121", 1603, 1L, 1L)));
+
+        String result = client.toBlocking()
+                .retrieve(HttpRequest.GET("/books/filter?title=haml&status=PLANNED"));
+
+        Assertions.assertTrue(result.contains("Hamlet"));
+    }
 }

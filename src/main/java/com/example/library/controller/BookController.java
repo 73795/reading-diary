@@ -31,6 +31,13 @@ public class BookController {
         return book.map(HttpResponse::ok)
                 .orElse(HttpResponse.notFound());
     }
+    @Get("/filter")
+    public java.util.List<Book> filterBooks(
+            @QueryValue @io.micronaut.core.annotation.Nullable String title,
+            @QueryValue @io.micronaut.core.annotation.Nullable com.example.library.BookStatus status,
+            @QueryValue @io.micronaut.core.annotation.Nullable Long shelfId) {
+        return bookService.filterBooks(title, status, shelfId);
+    }
 
     @Post
     public HttpResponse<Book> createBook(@Body @Valid Book book) {
