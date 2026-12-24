@@ -84,4 +84,25 @@ class LibraryCatalogueTest {
 
         Assertions.assertEquals(shelf.getId(), updated.getShelfId());
     }
+
+    @Test
+    void testReadingProgress() {
+        Book book = client.toBlocking().retrieve(HttpRequest.POST("/books",
+                new Book("Ulysses", "777888999", 1922, 1L, 1L)), Book.class);
+
+        book.setTotalPages(700);
+        book.setCurrentPage(100);
+        client.toBlocking().exchange(HttpRequest.PUT("/books/" + book.getId(), book));
+
+        Book updated = client.toBlocking()
+                .retrieve(HttpRequest.GET("/books/" + book.getId()), Book.class);
+        Assertions.assertEquals(100, updated.getCurrentPage());
+
+        book.setCurrentPage(800);
+        HttpClientResponseException error = Assertions.assertThrows(
+                HttpClientResponseException.class,
+                () -> client.toBlocking().exchange(
+                        HttpRequest.PUT("/books/" + book.getId(), book)));
+        Assertions.assertEquals(HttpStatus.BAD_REQUEST, error.getStatus());
+    }
 }
