@@ -38,6 +38,19 @@ public class BookService {
             existingBook.setRating(updatedBook.getRating());
             existingBook.setShelfId(updatedBook.getShelfId());
 
+            Integer total = updatedBook.getTotalPages();
+            Integer current = updatedBook.getCurrentPage();
+
+            if ((total != null && total <= 0)
+                    || (current != null && current < 0)
+                    || (total != null && current != null && current > total)) {
+                throw new io.micronaut.http.exceptions.HttpStatusException(
+                        io.micronaut.http.HttpStatus.BAD_REQUEST, "Invalid page numbers");
+            }
+
+            existingBook.setTotalPages(total);
+            existingBook.setCurrentPage(current);
+
             return bookRepository.update(existingBook);
         });
     }

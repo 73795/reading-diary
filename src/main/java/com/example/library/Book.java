@@ -42,6 +42,22 @@ public class Book {
     private Long shelfId;
 
     @Nullable
+    private Integer totalPages;
+
+    @Nullable
+    private Integer currentPage;
+
+    @Nullable
+    public Integer getTotalPages() { return totalPages; }
+
+    public void setTotalPages(@Nullable Integer totalPages) { this.totalPages = totalPages; }
+
+    @Nullable
+    public Integer getCurrentPage() { return currentPage; }
+
+    public void setCurrentPage(@Nullable Integer currentPage) { this.currentPage = currentPage; }
+
+    @Nullable
     public Long getShelfId() {
         return shelfId;
     }
