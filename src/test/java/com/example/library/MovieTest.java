@@ -49,4 +49,17 @@ class MovieTest {
 
         Assertions.assertEquals(HttpStatus.NOT_FOUND, error.getStatus());
     }
+
+    @Test
+    void ratingAboveTenReturns400() {
+        Movie movie = new Movie();
+        movie.setTitle("Dune");
+        movie.setRating(11);
+
+        var error = Assertions.assertThrows(HttpClientResponseException.class,
+                () -> client.toBlocking()
+                        .exchange(HttpRequest.POST("/api/movies", movie), String.class));
+
+        Assertions.assertEquals(HttpStatus.BAD_REQUEST, error.getStatus());
+    }
 }

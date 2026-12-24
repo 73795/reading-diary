@@ -9,6 +9,7 @@ const cancelButton = document.getElementById("cancelButton");
 const field = id => document.getElementById(id);
 
 let editingId = null;
+let allMovies = [];
 
 async function loadMovies() {
     const response = await fetch(API_URL);
@@ -16,11 +17,17 @@ async function loadMovies() {
         message.textContent = "Could not load movies";
         return;
     }
-    const movies = await response.json();
+    allMovies = await response.json();
+    showMovies();
+}
+
+function showMovies() {
+    const text = field("search").value.trim().toLowerCase();
+    const movies = allMovies.filter(movie => movie.title.toLowerCase().includes(text));
 
     list.replaceChildren();
     if (movies.length === 0) {
-        list.textContent = "No movies yet.";
+        list.textContent = "No movies found.";
         return;
     }
     movies.forEach(movie => list.appendChild(createCard(movie)));
@@ -35,7 +42,8 @@ function createCard(movie) {
 
     const details = document.createElement("p");
     details.textContent = [movie.director, movie.year, movie.genre,
-        movie.watched ? "Watched" : "Not watched"].filter(Boolean).join(", ");
+        movie.watched ? "Watched" : "Not watched",
+        movie.rating ? `${movie.rating}/10` : null].filter(Boolean).join(", ");
 
     const editButton = document.createElement("button");
     editButton.textContent = "Edit";
@@ -59,7 +67,8 @@ form.addEventListener("submit", async event => {
         director: field("director").value.trim() || null,
         year: field("year").value ? Number(field("year").value) : null,
         genre: field("genre").value.trim() || null,
-        watched: field("watched").checked
+        watched: field("watched").checked,
+        rating: field("rating").value ? Number(field("rating").value) : null
     };
 
     const response = await fetch(editingId === null ? API_URL : `${API_URL}/${editingId}`, {
@@ -85,6 +94,7 @@ function startEdit(movie) {
     field("year").value = movie.year || "";
     field("genre").value = movie.genre || "";
     field("watched").checked = movie.watched;
+    field("rating").value = movie.rating || "";
     formTitle.textContent = "Edit Movie";
     submitButton.textContent = "Update Movie";
     cancelButton.hidden = false;
@@ -108,4 +118,5 @@ async function deleteMovie(id) {
 }
 
 cancelButton.addEventListener("click", resetForm);
+field("search").addEventListener("input", showMovies);
 loadMovies();
