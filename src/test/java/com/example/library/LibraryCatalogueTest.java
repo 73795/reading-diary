@@ -68,4 +68,20 @@ class LibraryCatalogueTest {
         Assertions.assertEquals(BookStatus.COMPLETED, updated.getStatus());
         Assertions.assertEquals(9, updated.getRating());
     }
+    @Test
+    void testBookCanBePutOnShelf() {
+        Shelf shelf = client.toBlocking()
+                .retrieve(HttpRequest.POST("/shelves", new Shelf("Favorites")), Shelf.class);
+
+        Book book = client.toBlocking().retrieve(HttpRequest.POST("/books",
+                new Book("Emma", "444555666", 1815, 1L, 1L)), Book.class);
+
+        book.setShelfId(shelf.getId());
+        client.toBlocking().exchange(HttpRequest.PUT("/books/" + book.getId(), book));
+
+        Book updated = client.toBlocking()
+                .retrieve(HttpRequest.GET("/books/" + book.getId()), Book.class);
+
+        Assertions.assertEquals(shelf.getId(), updated.getShelfId());
+    }
 }
