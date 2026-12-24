@@ -33,6 +33,17 @@
     <section class="books-section">
         <h2>All Movies</h2>
         <input type="search" id="search" placeholder="Search by title...">
+        <select id="filter">
+            <option value="all">All movies</option>
+            <option value="watched">Watched</option>
+            <option value="unwatched">Not watched</option>
+        </select>
+        <select id="sort">
+            <option value="default">Sort: added order</option>
+            <option value="rating">Sort: highest rating</option>
+            <option value="year">Sort: newest year</option>
+        </select>
+        <p id="stats"></p>
         <div id="moviesList"></div>
     </section>
 </main>

@@ -23,7 +23,14 @@ async function loadMovies() {
 
 function showMovies() {
     const text = field("search").value.trim().toLowerCase();
-    const movies = allMovies.filter(movie => movie.title.toLowerCase().includes(text));
+    const filter = field("filter").value;
+    const sort = field("sort").value;
+    const movies = allMovies
+        .filter(movie => movie.title.toLowerCase().includes(text))
+        .filter(movie => filter === "all" || movie.watched === (filter === "watched"))
+        .sort((a, b) => sort === "default" ? a.id - b.id : (b[sort] || 0) - (a[sort] || 0));
+
+    showStats();
 
     list.replaceChildren();
     if (movies.length === 0) {
@@ -31,6 +38,16 @@ function showMovies() {
         return;
     }
     movies.forEach(movie => list.appendChild(createCard(movie)));
+}
+
+function showStats() {
+    const watched = allMovies.filter(movie => movie.watched).length;
+    const rated = allMovies.filter(movie => movie.rating);
+    const average = rated.length
+        ? (rated.reduce((sum, movie) => sum + movie.rating, 0) / rated.length).toFixed(1)
+        : "-";
+    field("stats").textContent =
+        `Total: ${allMovies.length} | Watched: ${watched} | Average rating: ${average}`;
 }
 
 function createCard(movie) {
@@ -119,4 +136,6 @@ async function deleteMovie(id) {
 
 cancelButton.addEventListener("click", resetForm);
 field("search").addEventListener("input", showMovies);
+field("filter").addEventListener("change", showMovies);
+field("sort").addEventListener("change", showMovies);
 loadMovies();
