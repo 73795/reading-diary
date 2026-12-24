@@ -9,7 +9,7 @@
 <body>
 
 <header>
-    <h1>Movie Tracker</h1>
+    <h1>My Movies</h1>
     <p><a href="index.html">Go to books</a></p>
 </header>
 
@@ -21,6 +21,7 @@
             <input type="text" id="director" placeholder="Director">
             <input type="number" id="year" placeholder="Year" min="1888" max="2100">
             <input type="text" id="genre" placeholder="Genre">
+            <input type="number" id="rating" placeholder="Rating 1-10" min="1" max="10">
             <label><input type="checkbox" id="watched"> Watched</label>
             <button type="submit" id="submitButton">Add Movie</button>
             <button type="button" id="cancelButton" hidden>Cancel</button>
@@ -31,6 +32,7 @@
 
     <section class="books-section">
         <h2>All Movies</h2>
+        <input type="search" id="search" placeholder="Search by title...">
         <div id="moviesList"></div>
     </section>
 </main>

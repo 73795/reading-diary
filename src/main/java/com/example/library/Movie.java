@@ -36,6 +36,11 @@ public class Movie {
 
     private boolean watched;
 
+    @Nullable
+    @Min(1)
+    @Max(10)
+    private Integer rating;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
@@ -53,6 +58,10 @@ public class Movie {
     @Nullable
     public String getGenre() { return genre; }
     public void setGenre(@Nullable String genre) { this.genre = genre; }
+
+    @Nullable
+    public Integer getRating() { return rating; }
+    public void setRating(@Nullable Integer rating) { this.rating = rating; }
 
     public boolean isWatched() { return watched; }
     public void setWatched(boolean watched) { this.watched = watched; }
