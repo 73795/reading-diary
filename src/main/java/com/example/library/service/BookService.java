@@ -63,8 +63,18 @@ public class BookService {
         bookRepository.deleteById(id);
         return true;
     }
-
     public Iterable<Book> searchBooks(String title) {
         return bookRepository.findByTitleContains(title);
+    }
+
+    public java.util.List<Book> filterBooks(String title,
+                                            com.example.library.BookStatus status, Long shelfId) {
+        return java.util.stream.StreamSupport
+                .stream(bookRepository.findAll().spliterator(), false)
+                .filter(b -> title == null
+                        || b.getTitle().toLowerCase().contains(title.toLowerCase()))
+                .filter(b -> status == null || b.getStatus() == status)
+                .filter(b -> shelfId == null || shelfId.equals(b.getShelfId()))
+                .toList();
     }
 }
