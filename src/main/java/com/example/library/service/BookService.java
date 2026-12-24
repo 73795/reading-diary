@@ -36,6 +36,7 @@ public class BookService {
             existingBook.setCategoryId(updatedBook.getCategoryId());
             existingBook.setStatus(updatedBook.getStatus());
             existingBook.setRating(updatedBook.getRating());
+            existingBook.setShelfId(updatedBook.getShelfId());
 
             return bookRepository.update(existingBook);
         });

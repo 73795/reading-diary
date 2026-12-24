@@ -38,6 +38,18 @@ public class Book {
     @Max(10)
     private Integer rating;
 
+    @Nullable
+    private Long shelfId;
+
+    @Nullable
+    public Long getShelfId() {
+        return shelfId;
+    }
+
+    public void setShelfId(@Nullable Long shelfId) {
+        this.shelfId = shelfId;
+    }
+
     public Book() {
     }
 
