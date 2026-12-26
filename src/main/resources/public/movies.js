@@ -72,7 +72,14 @@ function createCard(movie) {
     deleteButton.className = "delete-button";
     deleteButton.addEventListener("click", () => deleteMovie(movie.id));
 
-    card.append(title, details, editButton, deleteButton);
+    const info = document.createElement("div");
+    info.append(title, details);
+
+    const actions = document.createElement("div");
+    actions.className = "book-actions";
+    actions.append(editButton, deleteButton);
+
+    card.append(info, actions);
     return card;
 }
 

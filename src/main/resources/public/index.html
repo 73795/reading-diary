@@ -3,63 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reading Diary</title>
+    <title>Reading &amp; Movie Diary</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-    <h1>Reading Diary</h1>
-    <p>Track your books and movies</p>
-    <p><a href="movies.html">My movies</a></p>
+    <h1>Reading &amp; Movie Diary</h1>
+    <p>My books and movies</p>
+    <nav>
+        <a href="index.html" class="active">Books</a>
+        <a href="movies.html">Movies</a>
+    </nav>
 </header>
 
 <main>
-    <section class="search-section">
-        <h2>Find a Book</h2>
-        <input type="text" id="searchInput" placeholder="Search by book title...">
-        <button id="searchButton">Search</button>
-        <button id="showAllButton">Show All</button>
-    </section>
+    <aside>
+        <section>
+            <h2 id="formTitle">Add a New Book</h2>
+            <form id="bookForm">
+                <input type="text" id="title" placeholder="Book title" required>
+                <input type="text" id="isbn" placeholder="ISBN">
+                <input type="number" id="publicationYear" placeholder="Publication year" min="1">
+                <select id="authorId" required></select>
+                <select id="categoryId" required></select>
+                <select id="shelfId"></select>
+                <select id="status">
+                    <option value="PLANNED">Planned</option>
+                    <option value="IN_PROGRESS">In progress</option>
+                    <option value="COMPLETED">Completed</option>
+                </select>
+                <input type="number" id="totalPages" placeholder="Total pages" min="1">
+                <input type="number" id="currentPage" placeholder="Current page" min="0">
+                <input type="number" id="rating" placeholder="Rating 1-10" min="1" max="10">
+                <button type="submit" id="submitButton">Add Book</button>
+                <button type="button" id="cancelButton" class="plain-button" hidden>Cancel</button>
+            </form>
+        </section>
 
-    <section class="form-section">
-        <h2>Add a New Author</h2>
-        <form id="authorForm">
-            <input type="text" id="firstName" placeholder="First name" required>
-            <input type="text" id="lastName" placeholder="Last name" required>
-            <button type="submit">Add Author</button>
-        </form>
-    </section>
+        <section>
+            <h2>Shelves</h2>
+            <ul id="shelvesList"></ul>
+            <form id="shelfForm">
+                <input type="text" id="shelfName" placeholder="New shelf name" maxlength="100" required>
+                <button type="submit">Add Shelf</button>
+            </form>
+        </section>
 
-    <section class="form-section">
-        <h2 id="formTitle">Add a New Book</h2>
-        <form id="bookForm">
-            <input type="text" id="title" placeholder="Book title" required>
-            <input type="text" id="isbn" placeholder="ISBN">
-            <input type="number" id="publicationYear" placeholder="Publication year" min="1">
-            <select id="authorId" required>
-                <option value="">Choose an author</option>
-            </select>
-            <select id="categoryId" required>
-                <option value="">Choose a category</option>
-            </select>
-            <select id="status">
+        <section>
+            <h2>Statistics</h2>
+            <ul id="shelfStats"></ul>
+        </section>
+
+        <section>
+            <h2>New Author</h2>
+            <form id="authorForm">
+                <input type="text" id="firstName" placeholder="First name" required>
+                <input type="text" id="lastName" placeholder="Last name" required>
+                <button type="submit">Add Author</button>
+            </form>
+        </section>
+    </aside>
+
+    <div class="content">
+        <div class="toolbar">
+            <input type="text" id="searchInput" placeholder="Search by title">
+            <button id="searchButton">Search</button>
+            <select id="statusFilter">
+                <option value="">All statuses</option>
                 <option value="PLANNED">Planned</option>
                 <option value="IN_PROGRESS">In progress</option>
                 <option value="COMPLETED">Completed</option>
             </select>
-            <input type="number" id="rating" placeholder="Rating 1-10" min="1" max="10">
-            <button type="submit" id="submitButton">Add Book</button>
-            <button type="button" id="cancelButton" hidden>Cancel</button>
-        </form>
-    </section>
+            <select id="shelfFilter"></select>
+            <button id="showAllButton" class="plain-button">Show All</button>
+        </div>
 
-    <p id="message"></p>
+        <p id="message"></p>
 
-    <section class="books-section">
-        <h2>All Books</h2>
         <div id="booksList"></div>
-    </section>
+    </div>
 </main>
 
 <script src="script.js"></script>

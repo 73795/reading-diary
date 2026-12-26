@@ -1,27 +1,218 @@
-* { margin:0; padding:0; box-sizing:border-box; }
-body { font-family:'Segoe UI',system-ui,sans-serif; background:#f3f1ec; color:#1d1b19; }
-header { position:fixed; top:0; bottom:0; left:0; width:230px; background:#14281d; color:#fff; padding:36px 24px; }
-header h1 { font-family:Georgia,serif; font-size:30px; line-height:1.2; margin-bottom:24px; }
-header p { color:#b7c9bd; margin-bottom:12px; font-size:14px; }
-header a { display:block; color:#14281d; background:#f2c14e; padding:11px 14px; border-radius:8px; text-decoration:none; font-weight:700; }
-main { margin-left:230px; padding:32px; }
-section { margin-bottom:34px; }
-h2 { font-family:Georgia,serif; font-size:24px; margin-bottom:14px; }
-.form-section { background:#fff; padding:20px; border-radius:6px; }
-input, select { font:inherit; font-size:14px; background:#f3f1ec; border:1px solid transparent; border-radius:6px; padding:10px 12px; margin:4px 6px 4px 0; }
-input:focus, select:focus { outline:2px solid #14281d; }
-button { font:inherit; font-size:14px; font-weight:600; background:#14281d; color:#fff; border:0; border-radius:6px; padding:10px 16px; margin:4px 6px 0 0; cursor:pointer; }
-button:hover { filter:brightness(1.25); }
-button[hidden] { display:none; }
-#booksList, #moviesList { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:22px; margin-top:14px; }
-.book-card { background:#fff; border-radius:12px; overflow:hidden; padding:0 14px 16px; box-shadow:0 8px 22px rgba(0,0,0,.1); }
-.book-card h3 { display:flex; align-items:flex-end; height:210px; margin:0 -14px 12px; padding:16px; color:#fff; font-family:Georgia,serif; font-size:22px; line-height:1.2; background:linear-gradient(160deg,#2f6f5e,#14281d); }
-.book-card:nth-child(4n+2) h3 { background:linear-gradient(160deg,#d9734e,#7a2e1d); }
-.book-card:nth-child(4n+3) h3 { background:linear-gradient(160deg,#5b6fb5,#1f2a55); }
-.book-card:nth-child(4n) h3 { background:linear-gradient(160deg,#c99a2e,#6b4a0f); }
-.book-card p { font-size:13px; color:#6b655e; margin-bottom:8px; }
-.edit-button { background:#e8e4da; color:#14281d; }
-.delete-button { background:transparent; color:#b3261e; }
-#message { margin:12px 0; font-weight:600; }
-@media (max-width:700px) { header { position:static; width:auto; } main { margin-left:0; padding:18px; } input, select { width:100%; } }
-#rating { width:130px; }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #faf8f3;
+    color: #2e2a24;
+}
+
+header {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 28px 20px 14px;
+    border-bottom: 2px solid #2e2a24;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+}
+
+header p {
+    color: #756d60;
+    margin-top: 4px;
+}
+
+main {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 24px 20px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 36px;
+    align-items: start;
+}
+
+aside section {
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+input, select, button {
+    font: inherit;
+    font-size: 14px;
+    padding: 8px 10px;
+    border: 1px solid #c9c1b2;
+    border-radius: 3px;
+}
+
+input, select {
+    background: white;
+}
+
+aside input, aside select, aside button {
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+button {
+    background: #3f5c4a;
+    border-color: #3f5c4a;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2f4638;
+}
+
+.plain-button, .edit-button, .delete-button, .remove-shelf {
+    background: transparent;
+    border-color: #c9c1b2;
+    color: #2e2a24;
+}
+
+.plain-button:hover, .edit-button:hover {
+    background: #eee9de;
+}
+
+.delete-button, .remove-shelf {
+    color: #9b3b30;
+}
+
+.delete-button:hover, .remove-shelf:hover {
+    background: #f6e5e2;
+}
+
+#cancelButton[hidden] {
+    display: none;
+}
+
+#shelvesList {
+    list-style: none;
+    margin-bottom: 10px;
+}
+
+#shelvesList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    border-bottom: 1px dotted #c9c1b2;
+}
+
+#shelvesList button {
+    width: auto;
+    margin: 0;
+    padding: 2px 8px;
+    font-size: 12px;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.toolbar input {
+    flex: 1;
+    min-width: 160px;
+}
+
+#message {
+    min-height: 20px;
+    margin: 10px 0;
+}
+
+.book-card {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid #ddd6c8;
+}
+
+.book-card h3 {
+    font-size: 19px;
+    margin-bottom: 4px;
+}
+
+.book-card p {
+    font-size: 14px;
+    color: #756d60;
+    margin-top: 3px;
+}
+
+progress {
+    width: 220px;
+    accent-color: #3f5c4a;
+}
+
+.book-actions {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+}
+
+@media (max-width: 700px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    .content {
+        order: -1;
+    }
+
+    .book-card {
+        flex-direction: column;
+    }
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    margin-top: 14px;
+}
+
+nav a {
+    color: #756d60;
+    text-decoration: none;
+    padding-bottom: 4px;
+}
+
+nav a.active {
+    color: #2e2a24;
+    border-bottom: 3px solid #3f5c4a;
+}
+
+aside .check {
+    display: block;
+    margin-bottom: 8px;
+}
+
+aside .check input {
+    width: auto;
+    margin: 0 6px 0 0;
+}
+
+#shelfStats {
+    list-style: none;
+    font-size: 14px;
+}
+
+#shelfStats li {
+    padding: 4px 0;
+}
+
+#stats {
+    margin-top: 14px;
+    color: #756d60;
+}
