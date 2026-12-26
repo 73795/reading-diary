@@ -21,6 +21,7 @@ const submitButton = document.getElementById("submitButton");
 const cancelButton = document.getElementById("cancelButton");
 
 let editingBookId = null;
+let editingBook = null;
 let authorsData = [];
 let categoriesData = [];
 
@@ -198,6 +199,7 @@ bookForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const book = {
+        ...editingBook,
         title: titleInput.value.trim(),
         isbn: isbnInput.value.trim() || null,
         publicationYear: yearInput.value
@@ -247,6 +249,7 @@ bookForm.addEventListener("submit", async function(event) {
 // Fills form with existing book information
 function editBook(book) {
     editingBookId = book.id;
+    editingBook = book;
 
     titleInput.value = book.title;
     isbnInput.value = book.isbn || "";
@@ -298,6 +301,7 @@ function resetForm() {
     bookForm.reset();
 
     editingBookId = null;
+    editingBook = null;
 
     formTitle.textContent = "Add a New Book";
     submitButton.textContent = "Add Book";
@@ -318,7 +322,7 @@ document.getElementById("searchButton").addEventListener("click", function() {
         return;
     }
 
-    const url = `${API_URL}/search?title=${encodeURIComponent(title)}`;
+    const url = `${API_URL}/filter?title=${encodeURIComponent(title)}`;
 
     loadBooks(url);
 });
