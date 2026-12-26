@@ -3,49 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Movie Tracker</title>
+    <title>Reading &amp; Movie Diary - Movies</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-    <h1>My Movies</h1>
-    <p><a href="index.html">Go to books</a></p>
+    <h1>Reading &amp; Movie Diary</h1>
+    <p>My books and movies</p>
+    <nav>
+        <a href="index.html">Books</a>
+        <a href="movies.html" class="active">Movies</a>
+    </nav>
 </header>
 
 <main>
-    <section class="form-section">
-        <h2 id="formTitle">Add a New Movie</h2>
-        <form id="movieForm">
-            <input type="text" id="title" placeholder="Title" required>
-            <input type="text" id="director" placeholder="Director">
-            <input type="number" id="year" placeholder="Year" min="1888" max="2100">
-            <input type="text" id="genre" placeholder="Genre">
-            <input type="number" id="rating" placeholder="Rating 1-10" min="1" max="10">
-            <label><input type="checkbox" id="watched"> Watched</label>
-            <button type="submit" id="submitButton">Add Movie</button>
-            <button type="button" id="cancelButton" hidden>Cancel</button>
-        </form>
-    </section>
+    <aside>
+        <section>
+            <h2 id="formTitle">Add a New Movie</h2>
+            <form id="movieForm">
+                <input type="text" id="title" placeholder="Title" required>
+                <input type="text" id="director" placeholder="Director">
+                <input type="number" id="year" placeholder="Year" min="1888" max="2100">
+                <input type="text" id="genre" placeholder="Genre">
+                <input type="number" id="rating" placeholder="Rating 1-10" min="1" max="10">
+                <label class="check"><input type="checkbox" id="watched"> Watched</label>
+                <button type="submit" id="submitButton">Add Movie</button>
+                <button type="button" id="cancelButton" class="plain-button" hidden>Cancel</button>
+            </form>
+        </section>
+    </aside>
 
-    <p id="message"></p>
+    <div class="content">
+        <div class="toolbar">
+            <input type="search" id="search" placeholder="Search by title">
+            <select id="filter">
+                <option value="all">All movies</option>
+                <option value="watched">Watched</option>
+                <option value="unwatched">Not watched</option>
+            </select>
+            <select id="sort">
+                <option value="default">Sort: added order</option>
+                <option value="rating">Sort: highest rating</option>
+                <option value="year">Sort: newest year</option>
+            </select>
+        </div>
 
-    <section class="books-section">
-        <h2>All Movies</h2>
-        <input type="search" id="search" placeholder="Search by title...">
-        <select id="filter">
-            <option value="all">All movies</option>
-            <option value="watched">Watched</option>
-            <option value="unwatched">Not watched</option>
-        </select>
-        <select id="sort">
-            <option value="default">Sort: added order</option>
-            <option value="rating">Sort: highest rating</option>
-            <option value="year">Sort: newest year</option>
-        </select>
         <p id="stats"></p>
+        <p id="message"></p>
+
         <div id="moviesList"></div>
-    </section>
+    </div>
 </main>
 
 <script src="movies.js"></script>

@@ -16,6 +16,16 @@ const categorySelect = document.getElementById("categoryId");
 const statusSelect = document.getElementById("status");
 const ratingInput = document.getElementById("rating");
 
+const totalPagesInput = document.getElementById("totalPages");
+const currentPageInput = document.getElementById("currentPage");
+const shelfForm = document.getElementById("shelfForm");
+const shelfNameInput = document.getElementById("shelfName");
+const shelfSelect = document.getElementById("shelfId");
+const shelvesList = document.getElementById("shelvesList");
+const shelfStats = document.getElementById("shelfStats");
+const statusFilter = document.getElementById("statusFilter");
+const shelfFilter = document.getElementById("shelfFilter");
+
 const formTitle = document.getElementById("formTitle");
 const submitButton = document.getElementById("submitButton");
 const cancelButton = document.getElementById("cancelButton");
@@ -23,6 +33,8 @@ const cancelButton = document.getElementById("cancelButton");
 let editingBookId = null;
 let authorsData = [];
 let categoriesData = [];
+let shelvesData = [];
+let booksData = [];
 
 // Loads authors from the API
 async function loadAuthors() {
@@ -100,6 +112,107 @@ async function loadCategories() {
     });
 }
 
+// Loads shelves and fills the list and both drop-downs
+async function loadShelves() {
+    const response = await fetch("/shelves");
+    shelvesData = await response.json();
+
+    const selectedShelf = shelfSelect.value;
+    const selectedFilter = shelfFilter.value;
+
+    shelfSelect.replaceChildren(new Option("No shelf", ""));
+    shelfFilter.replaceChildren(new Option("All shelves", ""));
+    shelvesList.replaceChildren();
+
+    shelvesData.forEach(shelf => {
+        shelfSelect.appendChild(new Option(shelf.name, shelf.id));
+        shelfFilter.appendChild(new Option(shelf.name, shelf.id));
+
+        const item = document.createElement("li");
+        item.textContent = shelf.name;
+
+        const removeButton = document.createElement("button");
+        removeButton.textContent = "Remove";
+        removeButton.className = "remove-shelf";
+        removeButton.addEventListener("click", () => deleteShelf(shelf.id));
+
+        item.appendChild(removeButton);
+        shelvesList.appendChild(item);
+    });
+
+    // keep the previous choice if that shelf still exists
+    const exists = id => shelvesData.some(s => String(s.id) === id);
+    shelfSelect.value = exists(selectedShelf) ? selectedShelf : "";
+    shelfFilter.value = exists(selectedFilter) ? selectedFilter : "";
+}
+
+// Adds a new shelf
+shelfForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    try {
+        const response = await fetch("/shelves", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ name: shelfNameInput.value.trim() })
+        });
+
+        if (response.status === 409) {
+            throw new Error("A shelf with this name already exists.");
+        }
+        if (!response.ok) {
+            throw new Error("Could not add the shelf.");
+        }
+
+        shelfForm.reset();
+        await loadShelves();
+        await loadStats();
+        showMessage("Shelf added successfully!");
+
+    } catch (error) {
+        showMessage(error.message, true);
+    }
+});
+
+// Deletes a shelf, its books stay in the diary
+async function deleteShelf(id) {
+    if (!confirm("Remove this shelf? The books will not be deleted.")) {
+        return;
+    }
+
+    const response = await fetch(`/shelves/${id}`, { method: "DELETE" });
+
+    if (!response.ok) {
+        showMessage("Could not remove the shelf.", true);
+        return;
+    }
+
+    await loadShelves();
+    await loadBooks();
+    showMessage("Shelf removed.");
+}
+
+// Loads statistics for every shelf (calculated by SQL on the server)
+async function loadStats() {
+    const response = await fetch("/stats/shelves");
+
+    if (!response.ok) {
+        return;
+    }
+
+    const stats = await response.json();
+    shelfStats.replaceChildren();
+
+    stats.forEach(row => {
+        const item = document.createElement("li");
+        item.textContent = row.shelf + ": " + row.books + " books, rating " +
+            row.averageRating.toFixed(1) + ", " + row.pagesRead + " pages read";
+        shelfStats.appendChild(item);
+    });
+}
+
 // Message to user
 function showMessage(text, isError = false) {
     message.textContent = text;
@@ -118,11 +231,26 @@ async function loadBooks(url = API_URL) {
 
         const books = await response.json();
 
-        displayBooks(books);
+        booksData = books;
+        applyFilters();
+        await loadStats();
     } catch (error) {
         showMessage(error.message, true);
     }
 }
+
+// Filters the loaded books by status and shelf
+function applyFilters() {
+    const filtered = booksData.filter(book =>
+        (!statusFilter.value || book.status === statusFilter.value) &&
+        (!shelfFilter.value || String(book.shelfId) === shelfFilter.value)
+    );
+
+    displayBooks(filtered);
+}
+
+statusFilter.addEventListener("change", applyFilters);
+shelfFilter.addEventListener("change", applyFilters);
 
 // Shows books on the page
 function displayBooks(books) {
@@ -166,6 +294,10 @@ function displayBooks(books) {
 
         const rating = document.createElement("p");
         rating.textContent = "Rating: " + (book.rating ?? "Not rated");
+        const shelf = document.createElement("p");
+        const bookShelf = shelvesData.find(s => s.id === book.shelfId);
+        shelf.textContent = "Shelf: " + (bookShelf ? bookShelf.name : "No shelf");
+
         const editButton = document.createElement("button");
         editButton.textContent = "Edit";
         editButton.className = "edit-button";
@@ -176,17 +308,29 @@ function displayBooks(books) {
         deleteButton.className = "delete-button";
         deleteButton.addEventListener("click", () => deleteBook(book.id));
 
-        card.append(
-            bookTitle,
-            isbn,
-            year,
-            author,
-            category,
-            status,
-            rating,
-            editButton,
-            deleteButton
-        );
+        const info = document.createElement("div");
+        info.append(bookTitle, author, category, year, isbn, shelf, status, rating);
+
+        // reading progress is shown only when both numbers are known
+        if (book.totalPages && book.currentPage != null) {
+            const percent = Math.round(book.currentPage * 100 / book.totalPages);
+
+            const bar = document.createElement("progress");
+            bar.max = book.totalPages;
+            bar.value = book.currentPage;
+
+            const text = document.createElement("p");
+            text.textContent = "Page " + book.currentPage + " of " +
+                book.totalPages + " (" + percent + "%)";
+
+            info.append(text, bar);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "book-actions";
+        actions.append(editButton, deleteButton);
+
+        card.append(info, actions);
 
         booksList.appendChild(card);
     });
@@ -206,7 +350,10 @@ bookForm.addEventListener("submit", async function(event) {
         authorId: Number(authorSelect.value),
         categoryId: Number(categorySelect.value),
         status: statusSelect.value,
-        rating: ratingInput.value ? Number(ratingInput.value) : null
+        rating: ratingInput.value ? Number(ratingInput.value) : null,
+        totalPages: totalPagesInput.value ? Number(totalPagesInput.value) : null,
+        currentPage: currentPageInput.value ? Number(currentPageInput.value) : null,
+        shelfId: shelfSelect.value ? Number(shelfSelect.value) : null
     };
 
     const isEditing = editingBookId !== null;
@@ -255,15 +402,15 @@ function editBook(book) {
     categorySelect.value = book.categoryId;
     statusSelect.value = book.status;
     ratingInput.value = book.rating || "";
+    shelfSelect.value = book.shelfId || "";
+    totalPagesInput.value = book.totalPages || "";
+    currentPageInput.value = book.currentPage ?? "";
 
     formTitle.textContent = "Edit Book";
     submitButton.textContent = "Update Book";
     cancelButton.hidden = false;
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    formTitle.scrollIntoView({ behavior: "smooth" });
 }
 
 
@@ -327,6 +474,8 @@ document.getElementById("searchButton").addEventListener("click", function() {
 // Shows all books
 document.getElementById("showAllButton").addEventListener("click", function() {
     searchInput.value = "";
+    statusFilter.value = "";
+    shelfFilter.value = "";
     loadBooks();
 });
 
@@ -335,6 +484,7 @@ document.getElementById("showAllButton").addEventListener("click", function() {
 async function initializePage() {
     await loadAuthors();
     await loadCategories();
+    await loadShelves();
     await loadBooks();
 }
 
